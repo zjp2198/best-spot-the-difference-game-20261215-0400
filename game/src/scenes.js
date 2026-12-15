@@ -1,0 +1,130 @@
+// The six Twinlight Rooms. Each room is painted twice by paint.js: once as
+// listed here, and once with every difference in `diffs` applied. A diff
+// carries the click target (panel-local x, y, radius) and the label the game
+// announces when it is found, so the hunt, the markers and the hints all read
+// from this one table. Rooms raise the count and shrink the radius as the
+// player goes deeper: fair, but less obvious.
+
+export const SCENES = [
+  {
+    id: 'harbor',
+    title: 'Room I · Harbor Dawn',
+    short: 'Harbor Dawn',
+    mood: 'First light, gulls, and a lighthouse that cannot keep its stripes.',
+    seconds: 150,
+    accent: '#ffb35c',
+    diffs: [
+      { id: 'sun-cloud', x: 492, y: 88, r: 46, label: 'the sun is wearing a cloud' },
+      { id: 'lighthouse-stripes', x: 92, y: 214, r: 44, label: 'the lighthouse changed its stripes' },
+      { id: 'sail-stripe', x: 312, y: 318, r: 46, label: 'the big sail lost its stripe' },
+      { id: 'extra-gull', x: 404, y: 116, r: 34, label: 'one gull too many' },
+      { id: 'house-flag', x: 196, y: 286, r: 36, label: 'the harbour flag changed colour' },
+      { id: 'buoy', x: 524, y: 438, r: 38, label: 'the buoy repainted itself' },
+      { id: 'lit-window', x: 446, y: 300, r: 34, label: 'a window went dark' },
+    ],
+  },
+  {
+    id: 'glasshouse',
+    title: 'Room II · The Glasshouse',
+    short: 'The Glasshouse',
+    mood: 'Warm glass, wet leaves, and a cat who insists she moved nothing.',
+    seconds: 165,
+    accent: '#7fd08a',
+    diffs: [
+      { id: 'butterfly', x: 452, y: 150, r: 38, label: 'the butterfly changed wings' },
+      { id: 'watering-can', x: 118, y: 442, r: 42, label: 'the watering can is a different green' },
+      { id: 'hanging-lamp', x: 298, y: 104, r: 40, label: 'the hanging lamp went out' },
+      { id: 'red-blooms', x: 500, y: 356, r: 42, label: 'two red blooms are missing' },
+      { id: 'striped-pot', x: 208, y: 452, r: 40, label: 'the big pot lost its stripes' },
+      { id: 'sleeping-cat', x: 368, y: 462, r: 44, label: 'the cat has moved on' },
+      { id: 'shelf-books', x: 84, y: 238, r: 38, label: 'the shelf books swapped colours' },
+      { id: 'monstera-leaf', x: 168, y: 300, r: 44, label: 'the monstera grew a leaf' },
+    ],
+  },
+  {
+    id: 'market',
+    title: 'Room III · Night Market Alley',
+    short: 'Night Market Alley',
+    mood: 'Lanterns, steam, oranges — and somebody keeps rearranging the stalls.',
+    seconds: 185,
+    accent: '#ff7a59',
+    diffs: [
+      { id: 'moon', x: 516, y: 74, r: 40, label: 'the moon took a bite out of itself' },
+      { id: 'lantern-string', x: 250, y: 96, r: 42, label: 'a lantern on the string went dark' },
+      { id: 'stall-awning', x: 128, y: 216, r: 46, label: 'the awning stripes turned around' },
+      { id: 'sign-fish', x: 452, y: 206, r: 40, label: 'the fish on the sign flipped' },
+      { id: 'orange-pile', x: 150, y: 392, r: 44, label: 'the orange pile is one short' },
+      { id: 'alley-cat', x: 330, y: 452, r: 40, label: 'the alley cat is wearing a scarf' },
+      { id: 'paper-umbrella', x: 486, y: 330, r: 44, label: 'the paper umbrella changed colour' },
+      { id: 'steam-swirl', x: 292, y: 300, r: 38, label: 'the steam curls the other way' },
+      { id: 'crate-star', x: 420, y: 452, r: 38, label: 'the crate lost its painted star' },
+    ],
+  },
+  {
+    id: 'clockmaker',
+    title: 'Room IV · The Clockmaker',
+    short: 'The Clockmaker',
+    mood: 'Every clock agrees, except the ones that have been quietly lying.',
+    seconds: 200,
+    accent: '#c9a2ff',
+    diffs: [
+      { id: 'wall-clock', x: 118, y: 128, r: 42, label: 'the wall clock tells a different time' },
+      { id: 'gear-colour', x: 470, y: 150, r: 44, label: 'the big gear turned copper' },
+      { id: 'pendulum', x: 298, y: 300, r: 40, label: 'the pendulum bob changed shape' },
+      { id: 'jar-row', x: 452, y: 286, r: 40, label: 'a jar on the shelf emptied' },
+      { id: 'desk-lamp', x: 140, y: 330, r: 42, label: 'the desk lamp shade changed colour' },
+      { id: 'owl', x: 520, y: 356, r: 38, label: 'the owl opened both eyes' },
+      { id: 'rug-medallion', x: 298, y: 470, r: 44, label: 'the rug medallion lost its centre' },
+      { id: 'key-ring', x: 206, y: 196, r: 36, label: 'a key is missing from the ring' },
+      { id: 'window-moon', x: 368, y: 110, r: 38, label: 'the moon outside moved' },
+      { id: 'tool-roll', x: 120, y: 448, r: 40, label: 'the tool roll swapped a driver' },
+    ],
+  },
+  {
+    id: 'observatory',
+    title: 'Room V · Alpine Observatory',
+    short: 'Alpine Observatory',
+    mood: 'Thin air, bright stars, and a fox who studies astronomy.',
+    seconds: 220,
+    accent: '#7cc7ff',
+    diffs: [
+      { id: 'comet', x: 128, y: 84, r: 42, label: 'the comet changed direction' },
+      { id: 'moon-phase', x: 500, y: 88, r: 42, label: 'the moon changed phase' },
+      { id: 'extra-star', x: 320, y: 140, r: 34, label: 'a new star appeared' },
+      { id: 'telescope', x: 300, y: 300, r: 46, label: 'the telescope tilted' },
+      { id: 'cabin-window', x: 118, y: 392, r: 38, label: 'the cabin window went dark' },
+      { id: 'pine-snow', x: 478, y: 330, r: 42, label: 'the pine shook off its snow' },
+      { id: 'fox', x: 420, y: 458, r: 40, label: 'the fox lost its white tail-tip' },
+      { id: 'lantern-post', x: 196, y: 448, r: 38, label: 'the path lantern went out' },
+      { id: 'summit-flag', x: 86, y: 238, r: 36, label: 'the summit flag changed colour' },
+      { id: 'aurora-band', x: 360, y: 64, r: 44, label: 'the aurora lost a band' },
+      { id: 'satellite', x: 220, y: 168, r: 36, label: 'the satellite blinked out' },
+    ],
+  },
+  {
+    id: 'gallery',
+    title: 'Room VI · The Twinlight Gallery',
+    short: 'The Twinlight Gallery',
+    mood: 'The final room. The paintings are watching you back.',
+    seconds: 240,
+    accent: '#f2c96b',
+    diffs: [
+      { id: 'portrait-hat', x: 108, y: 170, r: 42, label: 'the portrait gained a hat' },
+      { id: 'seascape-boat', x: 298, y: 162, r: 42, label: 'the painted boat sailed away' },
+      { id: 'still-life', x: 486, y: 170, r: 42, label: 'the still life lost an apple' },
+      { id: 'chandelier', x: 298, y: 70, r: 42, label: 'a chandelier candle went out' },
+      { id: 'statue-arm', x: 140, y: 352, r: 42, label: 'the statue raised its arm' },
+      { id: 'bust-glasses', x: 462, y: 340, r: 38, label: 'the bust is wearing glasses' },
+      { id: 'vase-flowers', x: 298, y: 392, r: 42, label: 'the vase flowers changed colour' },
+      { id: 'bench-cushion', x: 298, y: 472, r: 44, label: 'the bench cushion changed colour' },
+      { id: 'rope-barrier', x: 150, y: 452, r: 40, label: 'the rope barrier sagged' },
+      { id: 'wall-clock-gallery', x: 520, y: 262, r: 36, label: 'the gallery clock stopped elsewhere' },
+      { id: 'potted-palm', x: 64, y: 420, r: 40, label: 'the palm lost a frond' },
+      { id: 'skylight-bird', x: 404, y: 56, r: 36, label: 'a bird crossed the skylight' },
+    ],
+  },
+];
+
+export function sceneById(id) {
+  return SCENES.find((scene) => scene.id === id) ?? SCENES[0];
+}
